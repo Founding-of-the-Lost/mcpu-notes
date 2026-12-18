@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Comparison-bank formal verification</title><style>body{font:15px/1.55 Segoe UI,Arial,sans-serif;max-width:1100px;margin:40px auto;padding:0 24px;color:#17212b}h1{font-size:29px;line-height:1.2}h2{margin-top:1.4em;font-size:20px}table{border-collapse:collapse;width:100%;font-size:13px;margin:18px 0}th,td{padding:8px;border:1px solid #cad3dd;text-align:left;vertical-align:top}th{background:#eaf0f7}a{color:#16558f;overflow-wrap:anywhere}code{overflow-wrap:anywhere;font-size:12px}section{margin-bottom:65px}@media print{@page{size:A4;margin:17mm}body{font-size:10pt;margin:0;padding:0;max-width:none}section.report{break-before:page}h1,h2{break-after:avoid}tr{break-inside:avoid}table{font-size:8pt}a{color:inherit;text-decoration:none}code{font-size:8pt}}</style><body><h1>Comparison-bank formal verification</h1>
+<p>Report 05 | <strong>Formal RTL proof</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>Do state and handshake invariants hold beyond finite traces?</p>
+<h2>Method</h2>
+<p>Actual eight-lane / 32-address / 32-bit bank with audit-only ghost history and assertions. Symbolic arbitrary monitored address, all lanes; no reduced dimensions or input assumptions. Arbitrary data, masks, valid, ready, reset and bypass. Synchronous two-state semantics and specified initialization. Yosys 0.63+173; Z 3 4.15.5.</p>
+<h2>Results</h2>
+<p>Base cases 0..2 PASS. Temporal induction succeeds at step 2. Five covers PASS: publication, suppression, stall, simultaneous consume/produce, reset with pending event. Invariants cover masked history updates, reset validity, first publication, lane bitmap, data/address and blocked-output stability. Timing-optimized onchip-v3 bank receives fresh passing base/induction/five-cover checks.</p>
+<h2>Interpretation and limits</h2>
+<p>Proof covers bank RTL only, not UART/controller, netlist, silicon, metastability, energy, arbitrary graphs or SLAM. Initial deep bounded exploration was terminated; direct SAT induction timed out after 90 s. Those are failed proof strategies, not passes or DUT counterexamples. Final SMT induction succeeded.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/base.log">base.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/smt-induction.log">smt-induction.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/cover.log">cover.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/properties.vh">properties.vh</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/direct-sat-timeout.log">direct-sat-timeout.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/formal/base.log">base.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/formal/induction.log">induction.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/formal/cover.log">cover.log</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></body></html>

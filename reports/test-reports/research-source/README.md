@@ -1,0 +1,5 @@
+# Research manuscript reproduction worker
+
+build_papers.py is a documentation-only Python worker: saved JSON inputs in input/ become Markdown, HTML and four scientific SVG figures under output/. It does not benchmark, train, open a serial port or program hardware. Create output/figures before running. It requires Python and Matplotlib; observed plotting version is recorded in Research-Validation.json. Source snapshots reproduce document tables; original measured artifacts remain linked from the manuscripts.
+
+PDFs were printed from the share-hosted HTML through Microsoft Edge in headless mode with --no-pdf-header-footer, using the papers' A4 print stylesheet. pypdf extracted the finished PDF text to check sections, results and page counts. All rendering tools are isolated from existing FPGA build/training environments. PDF extraction is a document check, not validation of the underlying experimental claim. No authors or affiliations were invented; AI assistance and draft status are disclosed.

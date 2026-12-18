@@ -1,0 +1,14 @@
+{
+    "reports":  23,
+    "pdf_pages":  30,
+    "all_pdf_report_markers_present":  true,
+    "no_unresolved_format_placeholders":  true,
+    "csv_rows":  {
+                     "onchip-runs.csv":  42,
+                     "classifier-runs.csv":  30,
+                     "density-grid.csv":  5
+                 },
+    "report_preparation_reran_experiments":  false,
+    "evidence_files_rehashed":  85,
+    "all_markdown_links_resolve":  true
+}

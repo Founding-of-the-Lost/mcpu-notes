@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="525.6pt" height="136.8pt" viewBox="0 0 525.6 136.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-26T15:16:25.499187</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 136.8 
+L 525.6 136.8 
+L 525.6 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 5.598238 90.635918 
+L 119.910132 90.635918 
+Q 121.98853 90.635918 121.98853 88.019928 
+L 121.98853 29.160144 
+Q 121.98853 26.544154 119.910132 26.544154 
+L 5.598238 26.544154 
+Q 3.51984 26.544154 3.51984 29.160144 
+L 3.51984 88.019928 
+Q 3.51984 90.635918 5.598238 90.635918 
+z
+" clip-path="url(#p9961e61c55)" style="fill: #eaf1f7; stroke: #48647e; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 158.880096 90.635918 
+L 299.171966 90.635918 
+Q 301.250364 90.635918 301.250364 88.019928 
+L 301.250364 29.160144 
+Q 301.250364 26.544154 299.171966 26.544154 
+L 158.880096 26.544154 
+Q 156.801698 26.544154 156.801698 29.160144 
+L 156.801698 88.019928 
+Q 156.801698 90.635918 158.880096 90.635918 
+z
+" clip-path="url(#p9961e61c55)" style="fill: #eaf1f7; stroke: #48647e; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 340.739928 90.635918 
+L 512.20777 90.635918 
+Q 514.286168 90.635918 514.286168 88.019928 
+L 514.286168 29.160144 
+Q 514.286168 26.544154 512.20777 26.544154 
+L 340.739928 26.544154 
+Q 338.66153 26.544154 338.66153 29.160144 
+L 338.66153 88.019928 
+Q 338.66153 90.635918 340.739928 90.635918 
+z
+" clip-path="url(#p9961e61c55)" style="fill: #eaf1f7; stroke: #48647e; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(25.134888 55.527048)">Synthetic source</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(20.78395 66.329509)">8 values per batch</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(186.791422 55.527048)">Stateful front bank</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(195.271812 66.329509)">filter or bypass</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(365.664083 55.527048)">Same cached serial worker</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(368.384474 66.329509)">inspect -&gt; optional kernel</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 124.507687 58.590036 
+Q 139.396124 58.590036 153.166528 58.590036 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 149.166528 56.590036 
+L 153.166528 58.590036 
+L 149.166528 60.590036 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 303.772376 58.590036 
+Q 319.956526 58.590036 335.022642 58.590036 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 331.022642 56.590036 
+L 335.022642 58.590036 
+L 331.022642 60.590036 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="262.8" y="119.411813" transform="rotate(-0 262.8 119.411813)">Timed: source stalls + bank + worker + drain. Final checking and UART excluded.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9961e61c55">
+   <rect x="3.00024" y="3.00024" width="519.59952" height="130.79952"/>
+  </clipPath>
+ </defs>
+</svg>

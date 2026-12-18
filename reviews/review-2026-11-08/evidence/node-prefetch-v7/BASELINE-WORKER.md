@@ -1,0 +1,1 @@
+For prefetch-stop-safety only, baseline-host copies the verified v6 host with its original Model unchanged. main.rs adds numeric readmemory and runpart script dispatch; no wire/FPGA/model changes. Original binary is used for the earlier4312/268command baselines. All v6 project files and full backup stay unchanged.

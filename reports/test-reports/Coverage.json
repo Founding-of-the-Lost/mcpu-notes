@@ -1,0 +1,301 @@
+[
+  {
+    "number": 1,
+    "title": "Comparison-bank functional simulation",
+    "kind": "RTL simulation",
+    "file": "01-comparison-bank-functional-simulation.md",
+    "sources": [
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/tb.v",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/mcpu_bank.v",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/logs/simulation.log"
+    ]
+  },
+  {
+    "number": 2,
+    "title": "Synthetic counter demonstration",
+    "kind": "Simulation and physical FPGA counters",
+    "file": "02-synthetic-counter-demonstration.md",
+    "sources": [
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/artifacts/hardware-results.json",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/logs/simulation_top.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/logs/simulation_uart.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/logs/program_uart.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/OPENXC7.md"
+    ]
+  },
+  {
+    "number": 3,
+    "title": "Full-data streaming validation",
+    "kind": "Physical FPGA and RTL simulation",
+    "file": "03-full-data-streaming-validation.md",
+    "sources": [
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/artifacts/hardware-results.json",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/logs/hardware-tests.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/logs/simulation.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/README.md"
+    ]
+  },
+  {
+    "number": 4,
+    "title": "Extended physical protocol audit",
+    "kind": "Physical robustness and state-preservation checks",
+    "file": "04-extended-physical-protocol-audit.md",
+    "sources": [
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/REPORT.md",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/results/physical-audit.json",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/results/audit-summary.json",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/logs/hardware-audit.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/results/post-hardening-hardware.json"
+    ]
+  },
+  {
+    "number": 5,
+    "title": "Comparison-bank formal verification",
+    "kind": "Formal RTL proof",
+    "file": "05-comparison-bank-formal-verification.md",
+    "sources": [
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/base.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/smt-induction.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/cover.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/properties.vh",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/direct-sat-timeout.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/formal/base.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/formal/induction.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/formal/cover.log"
+    ]
+  },
+  {
+    "number": 6,
+    "title": "Formal mutation sensitivity",
+    "kind": "Intentional RTL defects",
+    "file": "06-formal-mutation-sensitivity.md",
+    "sources": [
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/results/mutation-results.json",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/REPORT.md",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/mutations/first_publication/result.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/mutations/masked_history/result.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/mutations/stall_overwrite/result.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/mutations/ignored_high_bit/result.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/mutations/ignored_reset/result.log"
+    ]
+  },
+  {
+    "number": 7,
+    "title": "UART timing and dual-simulator checks",
+    "kind": "Digital waveform and RTL simulation",
+    "file": "07-uart-timing-and-dual-simulator-checks.md",
+    "sources": [
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/logs/uart-timing.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/logs/uart-timing-initial-relative-phases.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/tb_uart_timing.sv",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/logs/audit_xsim.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/logs/simulation.log"
+    ]
+  },
+  {
+    "number": 8,
+    "title": "Host decoder validation",
+    "kind": "Rust unit, fuzz and integration checks",
+    "file": "08-host-decoder-validation.md",
+    "sources": [
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/logs/host-unit-tests.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/logs/strict-clippy.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/results/final-validation-status.json",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/results/post-hardening-hardware.json"
+    ]
+  },
+  {
+    "number": 9,
+    "title": "Density sweep and CPU component timing",
+    "kind": "Physical filtering and cached CPU microbenchmarks",
+    "file": "09-density-sweep-and-cpu-component-timing.md",
+    "sources": [
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/results/density-grid.json",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/logs/density-grid.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/artifacts/hardware-results.json",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/results/post-hardening-hardware.json"
+    ]
+  },
+  {
+    "number": 10,
+    "title": "Autonomous pipeline verification",
+    "kind": "RTL, host-model and bank formal checks",
+    "file": "10-autonomous-pipeline-verification.md",
+    "sources": [
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/logs/simulation.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/tb_onchip.sv",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/host/src/onchip.rs",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/formal/induction.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/README.md"
+    ]
+  },
+  {
+    "number": 11,
+    "title": "Autonomous physical pipeline benchmark",
+    "kind": "Physical FPGA cycle and result measurements",
+    "file": "11-autonomous-physical-pipeline-benchmark.md",
+    "sources": [
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/artifacts/hardware-results.json",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/artifacts/paired-results.json",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/artifacts/cases.jsonl",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/logs/hardware-onchip.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/logs/hardware-final-clean.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/README.md"
+    ]
+  },
+  {
+    "number": 12,
+    "title": "Classifier training and quantization",
+    "kind": "Offline CPU training and held-out evaluation",
+    "file": "12-classifier-training-and-quantization.md",
+    "sources": [
+      "../incremental-ml-v1/model/training-metrics.json",
+      "../incremental-ml-v1/tools/train_export.py",
+      "../incremental-ml-v1/data/ATTRIBUTION.md",
+      "../incremental-ml-v1/model/model.json"
+    ]
+  },
+  {
+    "number": 13,
+    "title": "Exact incremental classifier reference",
+    "kind": "Independent Rust verification and tests",
+    "file": "13-exact-incremental-classifier-reference.md",
+    "sources": [
+      "../incremental-ml-v1/logs/rust-reference.log",
+      "../incremental-ml-v1/logs/rust-tests.log",
+      "../incremental-ml-v1/logs/clippy.log",
+      "../incremental-ml-v1/host/src/main.rs",
+      "../incremental-ml-v1/model/config.vh"
+    ]
+  },
+  {
+    "number": 14,
+    "title": "Classifier RTL and UART integration",
+    "kind": "RTL simulation",
+    "file": "14-classifier-rtl-and-uart-integration.md",
+    "sources": [
+      "../incremental-ml-v1/logs/simulation.log",
+      "../incremental-ml-v1/logs/transport-simulation.log",
+      "../incremental-ml-v1/tests/tb_ml.sv",
+      "../incremental-ml-v1/tests/tb_transport.sv",
+      "../incremental-ml-v1/rtl/ml_engine.v",
+      "../incremental-ml-v1/rtl/ml_top.v"
+    ]
+  },
+  {
+    "number": 15,
+    "title": "Classifier checker fault detection",
+    "kind": "Fault injection in RTL simulation",
+    "file": "15-classifier-checker-fault-detection.md",
+    "sources": [
+      "../incremental-ml-v1/logs/fault-simulation.log",
+      "../incremental-ml-v1/tests/tb_faults.sv",
+      "../incremental-ml-v1/rtl/ml_engine.v"
+    ]
+  },
+  {
+    "number": 16,
+    "title": "Classifier physical FPGA campaign",
+    "kind": "Physical exact-state and cycle measurements",
+    "file": "16-classifier-physical-fpga-campaign.md",
+    "sources": [
+      "../incremental-ml-v1/logs/physical-tests.log",
+      "../incremental-ml-v1/artifacts/physical-summary.json",
+      "../incremental-ml-v1/artifacts/VERIFIED.json",
+      "../incremental-ml-v1/logs/program.log",
+      "../incremental-ml-v1/host/src/hardware.rs"
+    ]
+  },
+  {
+    "number": 17,
+    "title": "Classifier case - Unrelated held-out digits",
+    "kind": "Physical FPGA, three repeats per mode",
+    "file": "17-classifier-case-unrelated-held-out-digits.md",
+    "sources": [
+      "../incremental-ml-v1/artifacts/physical-summary.json",
+      "../incremental-ml-v1/logs/physical-tests.log",
+      "../incremental-ml-v1/model/scenarios.json",
+      "../incremental-ml-v1/tools/train_export.py"
+    ]
+  },
+  {
+    "number": 18,
+    "title": "Classifier case - Identical image repetition",
+    "kind": "Physical FPGA, three repeats per mode",
+    "file": "18-classifier-case-identical-image-repetition.md",
+    "sources": [
+      "../incremental-ml-v1/artifacts/physical-summary.json",
+      "../incremental-ml-v1/logs/physical-tests.log",
+      "../incremental-ml-v1/model/scenarios.json",
+      "../incremental-ml-v1/tools/train_export.py"
+    ]
+  },
+  {
+    "number": 19,
+    "title": "Classifier case - Single-pixel changes",
+    "kind": "Physical FPGA, three repeats per mode",
+    "file": "19-classifier-case-single-pixel-changes.md",
+    "sources": [
+      "../incremental-ml-v1/artifacts/physical-summary.json",
+      "../incremental-ml-v1/logs/physical-tests.log",
+      "../incremental-ml-v1/model/scenarios.json",
+      "../incremental-ml-v1/tools/train_export.py"
+    ]
+  },
+  {
+    "number": 20,
+    "title": "Classifier case - Progressive drawing",
+    "kind": "Physical FPGA, three repeats per mode",
+    "file": "20-classifier-case-progressive-drawing.md",
+    "sources": [
+      "../incremental-ml-v1/artifacts/physical-summary.json",
+      "../incremental-ml-v1/logs/physical-tests.log",
+      "../incremental-ml-v1/model/scenarios.json",
+      "../incremental-ml-v1/tools/train_export.py"
+    ]
+  },
+  {
+    "number": 21,
+    "title": "Classifier case - Extreme transitions",
+    "kind": "Physical FPGA, three repeats per mode",
+    "file": "21-classifier-case-extreme-transitions.md",
+    "sources": [
+      "../incremental-ml-v1/artifacts/physical-summary.json",
+      "../incremental-ml-v1/logs/physical-tests.log",
+      "../incremental-ml-v1/model/scenarios.json",
+      "../incremental-ml-v1/tools/train_export.py"
+    ]
+  },
+  {
+    "number": 22,
+    "title": "Build timing and programming validation",
+    "kind": "Implementation checks and physical startup",
+    "file": "22-build-timing-and-programming-validation.md",
+    "sources": [
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/logs/synthesis-license-failure.log",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/artifacts/routing.json",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/logs/first-route-failed.json",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/artifacts/routing.json",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/README.md",
+      "../incremental-ml-v1/artifacts/routing.json",
+      "../incremental-ml-v1/logs/synthesis.log",
+      "../incremental-ml-v1/logs/build.log",
+      "../incremental-ml-v1/logs/bitread.log",
+      "../incremental-ml-v1/logs/program.log",
+      "../incremental-ml-v1/build.sh"
+    ]
+  },
+  {
+    "number": 23,
+    "title": "Backup and artifact integrity checks",
+    "kind": "File-hash verification",
+    "file": "23-backup-and-artifact-integrity-checks.md",
+    "sources": [
+      "../incremental-ml-v1/artifacts/VERIFIED.json",
+      "../incremental-ml-v1/SHA256-inventory.json",
+      "../incremental-ml-v1/artifacts/SHA256SUMS",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/SHA256-inventory.json",
+      "../backups/mcpu-before-ml-2026-10-26-191846Z/BACKUP-VERIFIED.json"
+    ]
+  }
+]

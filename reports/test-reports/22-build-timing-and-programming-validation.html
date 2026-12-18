@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Build timing and programming validation</title><style>body{font:15px/1.55 Segoe UI,Arial,sans-serif;max-width:1100px;margin:40px auto;padding:0 24px;color:#17212b}h1{font-size:29px;line-height:1.2}h2{margin-top:1.4em;font-size:20px}table{border-collapse:collapse;width:100%;font-size:13px;margin:18px 0}th,td{padding:8px;border:1px solid #cad3dd;text-align:left;vertical-align:top}th{background:#eaf0f7}a{color:#16558f;overflow-wrap:anywhere}code{overflow-wrap:anywhere;font-size:12px}section{margin-bottom:65px}@media print{@page{size:A4;margin:17mm}body{font-size:10pt;margin:0;padding:0;max-width:none}section.report{break-before:page}h1,h2{break-after:avoid}tr{break-inside:avoid}table{font-size:8pt}a{color:inherit;text-decoration:none}code{font-size:8pt}}</style><body><h1>Build timing and programming validation</h1>
+<p>Report 22 | <strong>Implementation checks and physical startup</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>Were only passing implementations loaded, and what failed along the way?</p>
+<h2>Method</h2>
+<p>Keep constraints, timing JSON, logs and hashes. Clock G22; UART B20/C22; LVCMOS33. Vendor lists a -2 grade; the -1 database is used conservatively at 50 MHz. Exact revision schematic and oscillator calibration unavailable.</p>
+<h2>Results</h2>
+<p>Vivado synthesis license blocked original VIO design; WSL/openXC7 enabled UART alternative. Stream-v 2 estimate 65.99 MHz. First onchip-v3 route <strong>43.69 MHz FAIL</strong>, never loaded. Remove comparison-driven wide register enable; preserve handshake; final <strong>52.82 MHz PASS</strong>. Classifier <strong>94.89 MHz estimate</strong>, hardware tested at<strong>50 MHz</strong>. Classifier: 4,411 cells, 2 DSP48E1, 193 RAMB18E1, 50 RAMB36E1; most memory holds test/teacher data. Bitread parses images; JTAG startup HIGH. Volatile programming only, flash unchanged.</p>
+<h2>Interpretation and limits</h2>
+<p>nextpnr may exit 0 despite timing failure; scripts require achieved&gt;= constraint in JSON before assembly. Estimates are not measured maximum silicon frequency. No timing-fail overrides. Classifier port initializers required synthesis-compatible initial block. Tool pins: Yosys <code>66306a8ca</code>, nextpnr <code>0eae9fb</code>, prjxray-db a8fd3f462b6af16775babe5f938d257fc7e2a097, metadata <code>0acd2cf0361009c24efee6af9851a92ae9afc0e7</code>. Not compute-capacity saturation or electrical-corner qualification.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/logs/synthesis-license-failure.log">synthesis-license-failure.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/artifacts/routing.json">routing.json</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/logs/first-route-failed.json">first-route-failed.json</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/artifacts/routing.json">routing.json</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/README.md">README.md</a></li>
+<li><a href="../incremental-ml-v1/artifacts/routing.json">routing.json</a></li>
+<li><a href="../incremental-ml-v1/logs/synthesis.log">synthesis.log</a></li>
+<li><a href="../incremental-ml-v1/logs/build.log">build.log</a></li>
+<li><a href="../incremental-ml-v1/logs/bitread.log">bitread.log</a></li>
+<li><a href="../incremental-ml-v1/logs/program.log">program.log</a></li>
+<li><a href="../incremental-ml-v1/build.sh">build.sh</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></body></html>

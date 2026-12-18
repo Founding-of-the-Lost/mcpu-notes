@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Classifier RTL and UART integration</title><style>body{font:15px/1.55 Segoe UI,Arial,sans-serif;max-width:1100px;margin:40px auto;padding:0 24px;color:#17212b}h1{font-size:29px;line-height:1.2}h2{margin-top:1.4em;font-size:20px}table{border-collapse:collapse;width:100%;font-size:13px;margin:18px 0}th,td{padding:8px;border:1px solid #cad3dd;text-align:left;vertical-align:top}th{background:#eaf0f7}a{color:#16558f;overflow-wrap:anywhere}code{overflow-wrap:anywhere;font-size:12px}section{margin-bottom:65px}@media print{@page{size:A4;margin:17mm}body{font-size:10pt;margin:0;padding:0;max-width:none}section.report{break-before:page}h1,h2{break-after:avoid}tr{break-inside:avoid}table{font-size:8pt}a{color:inherit;text-decoration:none}code{font-size:8pt}}</style><body><h1>Classifier RTL and UART integration</h1>
+<p>Report 14 | <strong>RTL simulation</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>Does hardware reproduce the verified arithmetic and correct reports?</p>
+<h2>Method</h2>
+<p>Same serialized neural MAC for both modes. Embedded images/weights/teacher ROMs. Per-frame teacher checking outside compute counter. Full replay covers five sequences/both modes. Separate actual UART wire simulation checks pixel-change summaries and CRC.</p>
+<h2>Results</h2>
+<p><strong>10 scenario/mode runs PASS</strong>,2705 frames/mode. Every sum, hidden value, score and class agrees. UART ordinary pixel changes:1028276 cycles, CRC 92 F 7; incremental 191984 cycles, CRCABB 4. Final complete replay rerun after changing synthesis-unsupported port initialization syntax.</p>
+<h2>Interpretation and limits</h2>
+<p>Digital simulation, distinct from physical report 16. Independent Rust golden checking and deliberate faults strengthen evidence. Diagnostic UART is not a camera input or runtime-programmable graph.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../incremental-ml-v1/logs/simulation.log">simulation.log</a></li>
+<li><a href="../incremental-ml-v1/logs/transport-simulation.log">transport-simulation.log</a></li>
+<li><a href="../incremental-ml-v1/tests/tb_ml.sv">tb_ml.sv</a></li>
+<li><a href="../incremental-ml-v1/tests/tb_transport.sv">tb_transport.sv</a></li>
+<li><a href="../incremental-ml-v1/rtl/ml_engine.v">ml_engine.v</a></li>
+<li><a href="../incremental-ml-v1/rtl/ml_top.v">ml_top.v</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></body></html>

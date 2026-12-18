@@ -1,0 +1,466 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>MCPU experiment reports - 2026-10-26</title><style>body{font:15px/1.55 Segoe UI,Arial,sans-serif;max-width:1100px;margin:40px auto;padding:0 24px;color:#17212b}h1{font-size:29px;line-height:1.2}h2{margin-top:1.4em;font-size:20px}table{border-collapse:collapse;width:100%;font-size:13px;margin:18px 0}th,td{padding:8px;border:1px solid #cad3dd;text-align:left;vertical-align:top}th{background:#eaf0f7}a{color:#16558f;overflow-wrap:anywhere}code{overflow-wrap:anywhere;font-size:12px}section{margin-bottom:65px}@media print{@page{size:A4;margin:17mm}body{font-size:10pt;margin:0;padding:0;max-width:none}section.report{break-before:page}h1,h2{break-after:avoid}tr{break-inside:avoid}table{font-size:8pt}a{color:inherit;text-decoration:none}code{font-size:8pt}}</style><body><p><a href="All-Reports.pdf">Open the complete 30-page PDF</a></p><section><h1>MCPU test reports</h1>
+<p>Prepared 2026-10-26 from saved evidence. These are engineering reports, not peer-reviewed papers. No new benchmarks were run to prepare this collection.</p>
+<p>Open <a href="All-Reports.html">All reports, printable HTML</a> for the complete collection. Individual Markdown and HTML reports and raw numerical CSV tables are included. A printable PDF, if successfully generated, is named All-Reports.pdf.</p>
+<h2>Findings and scope</h2>
+<p>Retained-state filtering works in the tested comparison bank. Sparse synthetic pipelines can avoid downstream inspections. Exact incremental neural inference is feasible and workload-dependent: dense cases can tie or lose. UART streaming does not accelerate the tested RAM-resident PC workload. No energy advantage, external-memory scaling, GPIO bottleneck, large-model training, general SLAM correctness or complete dynamic-framework benefit has been established.</p>
+<h2>Reports</h2>
+<table><thead><tr><th>No.</th><th>Report</th><th>Evidence</th></tr></thead><tbody><tr><td>1</td><td><a href="#report-1">Comparison-bank functional simulation</a></td><td>RTL simulation</td></tr><tr><td>2</td><td><a href="#report-2">Synthetic counter demonstration</a></td><td>Simulation and physical FPGA counters</td></tr><tr><td>3</td><td><a href="#report-3">Full-data streaming validation</a></td><td>Physical FPGA and RTL simulation</td></tr><tr><td>4</td><td><a href="#report-4">Extended physical protocol audit</a></td><td>Physical robustness and state-preservation checks</td></tr><tr><td>5</td><td><a href="#report-5">Comparison-bank formal verification</a></td><td>Formal RTL proof</td></tr><tr><td>6</td><td><a href="#report-6">Formal mutation sensitivity</a></td><td>Intentional RTL defects</td></tr><tr><td>7</td><td><a href="#report-7">UART timing and dual-simulator checks</a></td><td>Digital waveform and RTL simulation</td></tr><tr><td>8</td><td><a href="#report-8">Host decoder validation</a></td><td>Rust unit, fuzz and integration checks</td></tr><tr><td>9</td><td><a href="#report-9">Density sweep and CPU component timing</a></td><td>Physical filtering and cached CPU microbenchmarks</td></tr><tr><td>10</td><td><a href="#report-10">Autonomous pipeline verification</a></td><td>RTL, host-model and bank formal checks</td></tr><tr><td>11</td><td><a href="#report-11">Autonomous physical pipeline benchmark</a></td><td>Physical FPGA cycle and result measurements</td></tr><tr><td>12</td><td><a href="#report-12">Classifier training and quantization</a></td><td>Offline CPU training and held-out evaluation</td></tr><tr><td>13</td><td><a href="#report-13">Exact incremental classifier reference</a></td><td>Independent Rust verification and tests</td></tr><tr><td>14</td><td><a href="#report-14">Classifier RTL and UART integration</a></td><td>RTL simulation</td></tr><tr><td>15</td><td><a href="#report-15">Classifier checker fault detection</a></td><td>Fault injection in RTL simulation</td></tr><tr><td>16</td><td><a href="#report-16">Classifier physical FPGA campaign</a></td><td>Physical exact-state and cycle measurements</td></tr><tr><td>17</td><td><a href="#report-17">Classifier case - Unrelated held-out digits</a></td><td>Physical FPGA, three repeats per mode</td></tr><tr><td>18</td><td><a href="#report-18">Classifier case - Identical image repetition</a></td><td>Physical FPGA, three repeats per mode</td></tr><tr><td>19</td><td><a href="#report-19">Classifier case - Single-pixel changes</a></td><td>Physical FPGA, three repeats per mode</td></tr><tr><td>20</td><td><a href="#report-20">Classifier case - Progressive drawing</a></td><td>Physical FPGA, three repeats per mode</td></tr><tr><td>21</td><td><a href="#report-21">Classifier case - Extreme transitions</a></td><td>Physical FPGA, three repeats per mode</td></tr><tr><td>22</td><td><a href="#report-22">Build timing and programming validation</a></td><td>Implementation checks and physical startup</td></tr><tr><td>23</td><td><a href="#report-23">Backup and artifact integrity checks</a></td><td>File-hash verification</td></tr></tbody></table>
+<h2>Totals and repeated tests</h2>
+<p>Streaming: 7138 requests already includes initial 406, extended 6006, density 320 and replay 406. Coverage rows overlap. Autonomous:42 runs includes two expected faults; final clean restoration separate. Classifier:30 runs includes all five per-sequence reports; do not add those again. Repeated frames are not independent accuracy examples. Formal mutants, simulated faults and physical fault modes are different evidence categories.</p>
+<h2>Supporting data</h2>
+<ul>
+<li><a href="onchip-runs.csv">42 autonomous board runs</a></li>
+<li><a href="classifier-runs.csv">30 classifier board runs</a></li>
+<li><a href="density-grid.csv">Five density measurements</a></li>
+<li><a href="Evidence-Manifest.csv">Evidence SHA256 manifest</a></li>
+<li><a href="Coverage.json">Coverage manifest</a></li>
+</ul>
+<p>Evidence links are relative to Papers and refer to the preserved backup or incremental-ml-v1. Original logs and experiment sources remain unchanged. Historical loaded-image status in old READMEs is superseded by the latest incremental-ml-v1 image.</p></section>
+<section class="report" id="report-1"><h1>Comparison-bank functional simulation</h1>
+<p>Report 01 | <strong>RTL simulation</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>Can retained-state comparison publish relevant values while respecting reset and backpressure?</p>
+<h2>Method</h2>
+<p>Eight parallel 32-bit lanes, 32 locations per lane: 256 values / 1 KiB. Masked comparison against the previous accepted observation. First observations publish even under mask zero. A scoreboard exercises stalls, bubbles, bypass, masks, resets and repeated values.</p>
+<h2>Results</h2>
+<p>PASS: <strong>6,000 cycles, 2,558 accepted inputs, 2,548 event batches</strong>. These are the counters recorded by the testbench, not a throughput estimate.</p>
+<h2>Interpretation and limits</h2>
+<p>Finite digital simulation, not physical timing or application benefit. Suppressed observations still update history. Reset invalidates history and discards pending events. Changing a mask does not replay hidden fields; reset is needed when the caller requires republication.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/tb.v">tb.v</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/mcpu_bank.v">mcpu_bank.v</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/logs/simulation.log">simulation.log</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section>
+<section class="report" id="report-2"><h1>Synthetic counter demonstration</h1>
+<p>Report 02 | <strong>Simulation and physical FPGA counters</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>Does the board produce the predicted logical-publication counts?</p>
+<h2>Method</h2>
+<p>Synthetic eight-lane source cycles over 32 addresses, shift 10. Each run accepts 65,536 batches / 524,288 values. VIO-stub and UART wrappers are simulated; physical UART replies validate metadata, checksum and counters.</p>
+<h2>Results</h2>
+<table><thead><tr><th>Mode</th><th>Input values</th><th>Publications</th><th>Input / published</th></tr></thead><tbody><tr><td>Bypass</td><td>524288</td><td>524288</td><td>1 x</td></tr><tr><td>Filtering</td><td>524288</td><td>512</td><td>1024 x</td></tr><tr><td>Zero mask</td><td>524288</td><td>256</td><td>2048 x</td></tr></tbody></table>
+<p>All physical counters match. Zero-mask publications are the 256 initial observations. Physical bitstream SHA256: <code>b2b23e593b9dbb16639e1a9f0163ed6629da300779b1853614066d527b9f635b</code>.</p>
+<h2>Interpretation and limits</h2>
+<p>Only counters returned, not application payload. 1024 x describes logical-publication reduction, not CPU speed or energy. The source is deliberately correlated. Nominal 50 MHz was not independently calibrated. Volatile configuration only. Original VIO synthesis was license-blocked; a UART/openXC7 build supplied the physical result.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/artifacts/hardware-results.json">hardware-results.json</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/logs/simulation_top.log">simulation_top.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/logs/simulation_uart.log">simulation_uart.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/logs/program_uart.log">program_uart.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/OPENXC7.md">OPENXC7.md</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section>
+<section class="report" id="report-3"><h1>Full-data streaming validation</h1>
+<p>Report 03 | <strong>Physical FPGA and RTL simulation</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>Are actual changed addresses, lanes and 32-bit payload values returned correctly?</p>
+<h2>Method</h2>
+<p>CRC16-protected stop-and-wait requests contain 1..32 eight-lane updates, mask/reset/bypass controls. Rust independently checks every returned event and absence of suppressed events. Includes seeded random updates, reversals, high bits, repeated addresses, malformed packets and delayed host reads.</p>
+<h2>Results</h2>
+<p>Initial physical suite: <strong>406 requests / 100,848 input lane values</strong>, 425,541 request bytes, 46,063 response bytes, 41.650955 s. Includes 4,096 seeded random updates. RTL scoreboard: <strong>60 requests / 13,047 returned words</strong>, PASS. Sparse trace: 65,536 inputs -&gt; 263 output values (249.19 x value reduction), <strong>24.518989 s</strong> UART time. Bitstream SHA256: <code>fc0f3a16b712f5b2652bb6bc072ed48f02a43ab1a1175d9d8376a9761489298f</code>.</p>
+<h2>Interpretation and limits</h2>
+<p>Payload correctness is demonstrated. UART-assisted processing was much slower than direct cached PC processing. Delayed reading tests host buffering, not RTS/CTS or core backpressure. CRC is not authentication. These 406 requests are already included in the later 7,138-request total.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/artifacts/hardware-results.json">hardware-results.json</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/logs/hardware-tests.log">hardware-tests.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/logs/simulation.log">simulation.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/README.md">README.md</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section>
+<section class="report" id="report-4"><h1>Extended physical protocol audit</h1>
+<p>Report 04 | <strong>Physical robustness and state-preservation checks</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>Are malformed requests rejected without modifying retained state?</p>
+<h2>Method</h2>
+<p>Unchanged stream-v2 bitstream. Model and closed-form directed oracles check responses and retained state. Four deterministic seeds exercise masks, bypass, resets, repeated addresses and sequence wrap.</p>
+<h2>Results</h2>
+<table><thead><tr><th>Group</th><th>Coverage; all PASS</th></tr></thead><tbody><tr><td>Address/lane/bit</td><td>8192 cases, set and return to zero</td></tr><tr><td>Mask semantics</td><td>8192 bit/lane cases, both directions</td></tr><tr><td>Output packing</td><td>All 256 lane bitmaps</td></tr><tr><td>Batch boundaries</td><td>Every legal count 1..32</td></tr><tr><td>Request corruption</td><td>336 single-bit corruptions</td></tr><tr><td>Illegal fields</td><td>Every invalid byte-valued version/command/flag/address/count</td></tr><tr><td>Truncation</td><td>1067 prefixes, lengths 2..1068 of maximum 1069-byte request</td></tr><tr><td>Random soak</td><td>65536 updates / 524288 values</td></tr></tbody></table>
+<p>Extended campaign: <strong>6,006 requests / 803,200 valid input values / 428.383232 s</strong>, zero unexpected responses or value mismatches. Combined streaming total <strong>7,138 requests / 1,086,816 values</strong> = initial 406 + extended 6006 + grid 320 + hardening replay 406.</p>
+<h2>Interpretation and limits</h2>
+<p>Coverage rows overlap; do not sum them as request totals. Prefixes 0/1 are finder states, not claimed timeout cases. About seven minutes of finite testing is not multi-day endurance or analog/electrical qualification. No bandwidth, energy or application speed advantage established.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/REPORT.md">REPORT.md</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/results/physical-audit.json">physical-audit.json</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/results/audit-summary.json">audit-summary.json</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/logs/hardware-audit.log">hardware-audit.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/results/post-hardening-hardware.json">post-hardening-hardware.json</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section>
+<section class="report" id="report-5"><h1>Comparison-bank formal verification</h1>
+<p>Report 05 | <strong>Formal RTL proof</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>Do state and handshake invariants hold beyond finite traces?</p>
+<h2>Method</h2>
+<p>Actual eight-lane / 32-address / 32-bit bank with audit-only ghost history and assertions. Symbolic arbitrary monitored address, all lanes; no reduced dimensions or input assumptions. Arbitrary data, masks, valid, ready, reset and bypass. Synchronous two-state semantics and specified initialization. Yosys 0.63+173; Z 3 4.15.5.</p>
+<h2>Results</h2>
+<p>Base cases 0..2 PASS. Temporal induction succeeds at step 2. Five covers PASS: publication, suppression, stall, simultaneous consume/produce, reset with pending event. Invariants cover masked history updates, reset validity, first publication, lane bitmap, data/address and blocked-output stability. Timing-optimized onchip-v3 bank receives fresh passing base/induction/five-cover checks.</p>
+<h2>Interpretation and limits</h2>
+<p>Proof covers bank RTL only, not UART/controller, netlist, silicon, metastability, energy, arbitrary graphs or SLAM. Initial deep bounded exploration was terminated; direct SAT induction timed out after 90 s. Those are failed proof strategies, not passes or DUT counterexamples. Final SMT induction succeeded.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/base.log">base.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/smt-induction.log">smt-induction.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/cover.log">cover.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/properties.vh">properties.vh</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/direct-sat-timeout.log">direct-sat-timeout.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/formal/base.log">base.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/formal/induction.log">induction.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/formal/cover.log">cover.log</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section>
+<section class="report" id="report-6"><h1>Formal mutation sensitivity</h1>
+<p>Report 06 | <strong>Intentional RTL defects</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>Can the properties detect representative broken banks?</p>
+<h2>Method</h2>
+<p>Five audit-only mutant copies must produce actual assertion counterexamples; compiler failures and timeouts do not count. None was loaded into hardware.</p>
+<h2>Results</h2>
+<table><thead><tr><th>Defect</th><th>Result</th><th>Recorded seconds</th></tr></thead><tbody><tr><td>Remove first publication</td><td>Counterexample</td><td>4</td></tr><tr><td>Do not update masked history</td><td>Counterexample</td><td>13</td></tr><tr><td>Overwrite stalled output</td><td>Counterexample</td><td>13</td></tr><tr><td>Ignore bit 31</td><td>Counterexample</td><td>19</td></tr><tr><td>Ignore reset</td><td>Counterexample</td><td>1</td></tr></tbody></table>
+<h2>Interpretation and limits</h2>
+<p>All five defects detected. This checks these bug classes, not every possible implementation error. These formal faults differ from physical onchip-v3 result corruption and simulated classifier faults.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/results/mutation-results.json">mutation-results.json</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/REPORT.md">REPORT.md</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/mutations/first_publication/result.log">result.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/mutations/masked_history/result.log">result.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/mutations/stall_overwrite/result.log">result.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/mutations/ignored_high_bit/result.log">result.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/formal/mutations/ignored_reset/result.log">result.log</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section>
+<section class="report" id="report-7"><h1>UART timing and dual-simulator checks</h1>
+<p>Report 07 | <strong>Digital waveform and RTL simulation</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>Does serial transport work across byte values, modeled baud mismatch and phases?</p>
+<h2>Method</h2>
+<p>All 256 bytes at peer divisors 425/434/443, four clock-edge-anchored start phases each; false-start/bad-stop rejection and recovery. Independently sample TX waveforms. Replay the streaming scoreboard with Icarus Verilog and Vivado XSim 2025.2.</p>
+<h2>Results</h2>
+<p><strong>3073 valid RX frames</strong> = 3072 byte/divisor/phase combinations + recovery. <strong>256 TX byte waveforms</strong> verified. Approximately +/-2.1% modeled baud mismatch around divisor 434. Both simulators pass the same <strong>60-request / 13047-word</strong> suite, not 120 different cases.</p>
+<h2>Interpretation and limits</h2>
+<p>Initial timing test used accumulated relative delays, which did not guarantee absolute phases. Corrected and rerun; initial log preserved separately. These ideal digital tests do not qualify analog noise, real oscillator corners, temperature or CDC reliability.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/logs/uart-timing.log">uart-timing.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/logs/uart-timing-initial-relative-phases.log">uart-timing-initial-relative-phases.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/tb_uart_timing.sv">tb_uart_timing.sv</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/logs/audit_xsim.log">audit_xsim.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/logs/simulation.log">simulation.log</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section>
+<section class="report" id="report-8"><h1>Host decoder validation</h1>
+<p>Report 08 | <strong>Rust unit, fuzz and integration checks</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>Can the host reject malformed reports and provide an independent oracle?</p>
+<h2>Method</h2>
+<p>Dependency-free model/decoder, small Windows COM adapter. Windows Rust 1.78 GNU/self-contained rust-lld; formatting and strict all-target Clippy. Test prefixes, bit corruption, arbitrary arrays, structured replies and retained-state semantics.</p>
+<h2>Results</h2>
+<p><strong>11 tests PASS</strong>: CRC known answer 123456789 -&gt;29 B 1; <strong>1130 incomplete prefixes</strong>, <strong>9040 single-bit response corruptions</strong>, <strong>10000 arbitrary decoder inputs</strong>, <strong>10000 structured valid replies</strong>, plus semantic/invalid-field tests. Found status=success/accepted=0 decoder gap; reject it and add regression test. Physical 406-request replay passes after hardening.</p>
+<h2>Interpretation and limits</h2>
+<p>Transaction-level validation already rejected accepted=0, so prior integration results remain valid. No FPGA change. Fuzzing is finite; only Windows host runtime was validated. Later 14-test and 5-test suites are separate, not additions to these eleven.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/logs/host-unit-tests.log">host-unit-tests.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/logs/strict-clippy.log">strict-clippy.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/results/final-validation-status.json">final-validation-status.json</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/results/post-hardening-hardware.json">post-hardening-hardware.json</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section>
+<section class="report" id="report-9"><h1>Density sweep and CPU component timing</h1>
+<p>Report 09 | <strong>Physical filtering and cached CPU microbenchmarks</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>How do output size and downstream work vary with density?</p>
+<h2>Method</h2>
+<p>Five physically supplied datasets, each 2048 eight-lane updates / 16384 values. Check actual returned payload. CPU reference skips unchanged rows; prepared consumer gets verified event data. Equal order-dependent digests. Eight alternating trials/path, each &gt;=50 ms, timer overhead amortized across 32 iterations. RAM/cache resident; allocation, transport and preparation excluded.</p>
+<h2>Results</h2>
+<table><thead><tr><th>Case</th><th>Outputs</th><th>Reference ns</th><th>Prepared ns</th><th>Ratio</th><th>UART s</th></tr></thead><tbody><tr><td>unchanged</td><td>256</td><td>2991.01</td><td>372.08</td><td>8.039</td><td>6.197702</td></tr><tr><td>rare</td><td>264</td><td>3024.48</td><td>383.92</td><td>7.878</td><td>6.20146</td></tr><tr><td>sparse</td><td>504</td><td>3133.67</td><td>719.18</td><td>4.357</td><td>6.29082</td></tr><tr><td>mixed</td><td>2272</td><td>4160.08</td><td>3297.65</td><td>1.262</td><td>6.965247</td></tr><tr><td>dense</td><td>16384</td><td>24280.53</td><td>23725.53</td><td>1.023</td><td>12.323528</td></tr></tbody></table>
+<p>Earlier 8192-update sparse trace: 10442.79/407.41 ns =25.632 x; hardening replay 10424.37/407.16 ns =25.603 x. Different trace length changes first-publication overhead. Grid totals 320 physical requests.</p>
+<h2>Interpretation and limits</h2>
+<p>Ratios compare small CPU components after preparation, not total FPGA acceleration. UART takes seconds versus microseconds for direct cached CPU work. Dense timing ranges overlap;1.023 x is not convincing superiority. Dense responses expand to 72320 bytes versus 68416 request bytes. CPU affinity/frequency not locked; min/max timings retained. No measured energy or real SLAM benchmark.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/results/density-grid.json">density-grid.json</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/logs/density-grid.log">density-grid.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/artifacts/hardware-results.json">hardware-results.json</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/results/post-hardening-hardware.json">post-hardening-hardware.json</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section>
+<section class="report" id="report-10"><h1>Autonomous pipeline verification</h1>
+<p>Report 10 | <strong>RTL, host-model and bank formal checks</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>Can pipeline results and cycle predictions be checked independently?</p>
+<h2>Method</h2>
+<p>Internal source -&gt; bank -&gt; cached serial worker. Both modes share source, worker, kernel, cache and result map. Host predicts counts, cycles and fingerprint. A separate checker derives expected final values directly from the source formula and visits 256 cells.</p>
+<h2>Results</h2>
+<p><strong>11 UART-driven RTL fixtures PASS</strong>, exact cycles/work/map, stable query, bad-CRC rejection and expected result fault. <strong>14 Rust tests PASS</strong>, formatting/strict Clippy. Filtered recurrence matches an independent literal queue/worker scheduler on <strong>440 small configurations</strong>. Optimized bank receives fresh formal base/induction/five-cover passes.</p>
+<h2>Interpretation and limits</h2>
+<p>Only bank formally proven; controller/worker/checker have simulation and physical evidence. Toy kernel is repeated rotate/add/XOR, not an instruction-accurate CPU or SLAM. Baseline already avoids expensive unchanged-value recomputation.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/logs/simulation.log">simulation.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/tb_onchip.sv">tb_onchip.sv</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/host/src/onchip.rs">onchip.rs</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/formal/induction.log">induction.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/README.md">README.md</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section>
+<section class="report" id="report-11"><h1>Autonomous physical pipeline benchmark</h1>
+<p>Report 11 | <strong>Physical FPGA cycle and result measurements</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>Can prefiltering save cycles when the downstream worker already caches useful work?</p>
+<h2>Method</h2>
+<p>Same cached worker with front-bank bypass or filtering. Timed interval includes source stalls and pipeline drain; excludes setup, final verification and UART. Inputs generated internally. Host verifies all counters and independent final-map fingerprint.</p>
+<h2>Results</h2>
+<p><strong>42 runs =40 normal /20 matched pairs +2 deliberate faults</strong>. <strong>791810560 logical values,1861424563 timed cycles</strong>. Normal runs zero errors; each cell 0 bit flip exactly one expected error.256 final cells checked/run =10752 checks. Separate final clean sparse run passes, excluded from totals.</p>
+<table><thead><tr><th>Pattern;8388608 values</th><th>Baseline cycles</th><th>Filtered cycles</th><th>Ratio</th><th>Baseline jobs</th><th>Filtered jobs</th></tr></thead><tbody><tr><td>Dense</td><td>85983234</td><td>85983234</td><td>1.000000 x</td><td>8388608</td><td>8388608</td></tr><tr><td>Half</td><td>52429826</td><td>44041474</td><td>1.190465 x</td><td>4194432</td><td>4194432</td></tr><tr><td>About 1/16</td><td>23070594</td><td>6293890</td><td>3.665554 x</td><td>524528</td><td>524528</td></tr><tr><td>About 1/1024</td><td>18941946</td><td>1051088</td><td>18.021275 x</td><td>8447</td><td>8447</td></tr><tr><td>Unchanged after initialization</td><td>18876418</td><td>1051088</td><td>17.958932 x</td><td>256</td><td>256</td></tr></tbody></table>
+<p>Long sparse:134217728 values,303040506/16779728 cycles =<strong>18.059918 x</strong>,131327 jobs both. Dense control 33554432 values:343932930 cycles both. <a href="onchip-runs.csv">All42 runs</a>. Bitstream SHA256: <code>19a1f4d631947c272b2ae38289f8483cf2d4d3533dab2dd4960a2baf7fb427d6</code>.</p>
+<h2>Interpretation and limits</h2>
+<p>Gains avoid downstream inspections/backpressure, not useful kernel jobs. Synthetic inputs do not measure SRAM/disk/GPIO/PCIe. Nominal 50 MHz not independently calibrated. Fault runs are expected detector successes. Initial printed JSON omitted seeds; checker validated them and saved per-case manifest preserves them. No energy or optimized-CPU superiority claim.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/artifacts/hardware-results.json">hardware-results.json</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/artifacts/paired-results.json">paired-results.json</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/artifacts/cases.jsonl">cases.jsonl</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/logs/hardware-onchip.log">hardware-onchip.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/logs/hardware-final-clean.log">hardware-final-clean.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/README.md">README.md</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section>
+<section class="report" id="report-12"><h1>Classifier training and quantization</h1>
+<p>Report 12 | <strong>Offline CPU training and held-out evaluation</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>Can a small trained model retain useful accuracy under FPGA integer arithmetic?</p>
+<h2>Method</h2>
+<p>64-&gt;32 ReLU-&gt;10 MLP. Official UCI split:3823 training examples from 30 writers;1797 test examples from 13 different writers. Seed 1729; training-only early stopping/scales. CPU training. Signed 8-bit weights;32-bit biases/sums/scores. Hidden=clamp(max(sum,0)&gt;&gt;5,0,255); lowest-index class tie break.</p>
+<h2>Results</h2>
+<p>Float <strong>1724/1797=95.94%</strong>; integer <strong>1722/1797=95.83%</strong>, two fewer correct overall.141 training iterations. Worst-case accumulator absolute bounds 30053/320224, within signed 32 bits. Python 3.14.4, NumPy 2.5.4, scikit-learn 1.9.1. Dataset archive SHA256: <code>0d7b054fea010270e9b3f06411c654c5e59547732ad626381980baffe0a23fb0</code>.</p>
+<h2>Interpretation and limits</h2>
+<p>Held-out data did not train weights or calibrate scales. One model/seed, not FPGA training or large-model acceleration. Partial drawings/perturbations unscored. UCI CC BY 4.0 attribution/DOI retained. No external neural-framework RTL imported.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../incremental-ml-v1/model/training-metrics.json">training-metrics.json</a></li>
+<li><a href="../incremental-ml-v1/tools/train_export.py">train_export.py</a></li>
+<li><a href="../incremental-ml-v1/data/ATTRIBUTION.md">ATTRIBUTION.md</a></li>
+<li><a href="../incremental-ml-v1/model/model.json">model.json</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section>
+<section class="report" id="report-13"><h1>Exact incremental classifier reference</h1>
+<p>Report 13 | <strong>Independent Rust verification and tests</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>Do delta updates preserve full-inference arithmetic through nonlinear quantization?</p>
+<h2>Method</h2>
+<p>Retain unrounded layer 1 sums and previous pixels. Apply all pixel deltas, quantize hidden values, then propagate hidden-activation deltas. Rust scalar loops independently check NumPy-exported goldens. Ordinary reference skips zero operands and caches identical frames.</p>
+<h2>Results</h2>
+<p>All <strong>2705 frames</strong> match both modes and goldens for every accumulator, activation, score and class. <strong>Five Rust tests PASS</strong>: clipping/negative deltas/cache transitions; zero initial frame with bias; class ties;4096 dense transitions; CRC known vector. Formatting and strict Clippy PASS.</p>
+<h2>Interpretation and limits</h2>
+<p>Exactness requires unrounded sums and correct barrier/rounding order. Fixed model/bounded inputs, not arbitrary dependency invalidation.4096 host stress transitions are not extra physical frames. Only Windows host runtime validated.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../incremental-ml-v1/logs/rust-reference.log">rust-reference.log</a></li>
+<li><a href="../incremental-ml-v1/logs/rust-tests.log">rust-tests.log</a></li>
+<li><a href="../incremental-ml-v1/logs/clippy.log">clippy.log</a></li>
+<li><a href="../incremental-ml-v1/host/src/main.rs">main.rs</a></li>
+<li><a href="../incremental-ml-v1/model/config.vh">config.vh</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section>
+<section class="report" id="report-14"><h1>Classifier RTL and UART integration</h1>
+<p>Report 14 | <strong>RTL simulation</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>Does hardware reproduce the verified arithmetic and correct reports?</p>
+<h2>Method</h2>
+<p>Same serialized neural MAC for both modes. Embedded images/weights/teacher ROMs. Per-frame teacher checking outside compute counter. Full replay covers five sequences/both modes. Separate actual UART wire simulation checks pixel-change summaries and CRC.</p>
+<h2>Results</h2>
+<p><strong>10 scenario/mode runs PASS</strong>,2705 frames/mode. Every sum, hidden value, score and class agrees. UART ordinary pixel changes:1028276 cycles, CRC 92 F 7; incremental 191984 cycles, CRCABB 4. Final complete replay rerun after changing synthesis-unsupported port initialization syntax.</p>
+<h2>Interpretation and limits</h2>
+<p>Digital simulation, distinct from physical report 16. Independent Rust golden checking and deliberate faults strengthen evidence. Diagnostic UART is not a camera input or runtime-programmable graph.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../incremental-ml-v1/logs/simulation.log">simulation.log</a></li>
+<li><a href="../incremental-ml-v1/logs/transport-simulation.log">transport-simulation.log</a></li>
+<li><a href="../incremental-ml-v1/tests/tb_ml.sv">tb_ml.sv</a></li>
+<li><a href="../incremental-ml-v1/tests/tb_transport.sv">tb_transport.sv</a></li>
+<li><a href="../incremental-ml-v1/rtl/ml_engine.v">ml_engine.v</a></li>
+<li><a href="../incremental-ml-v1/rtl/ml_top.v">ml_top.v</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section>
+<section class="report" id="report-15"><h1>Classifier checker fault detection</h1>
+<p>Report 15 | <strong>Fault injection in RTL simulation</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>Will the teacher checker detect wrong weights or reference states?</p>
+<h2>Method</h2>
+<p>Clean ordinary trial, then separately flip one teacher accumulator bit, a weight bit attached to a nonzero pixel, and a teacher class bit. Restore each. End clean incremental. Testbench-only hierarchical mutations.</p>
+<h2>Results</h2>
+<p>Five trials PASS: clean errors 0; corrupt accumulator errors 1; corrupt weight errors 1; corrupt class errors 1; restored incremental errors 0. Log ends ALL_FAULT_TESTS_PASS.</p>
+<h2>Interpretation and limits</h2>
+<p>Not physical bit flips, radiation tests or exhaustive checker proof. These differ from formal bank mutants and onchip-v3 physical fault mode. Detects selected defects, not every conceivable fault.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../incremental-ml-v1/logs/fault-simulation.log">fault-simulation.log</a></li>
+<li><a href="../incremental-ml-v1/tests/tb_faults.sv">tb_faults.sv</a></li>
+<li><a href="../incremental-ml-v1/rtl/ml_engine.v">ml_engine.v</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section>
+<section class="report" id="report-16"><h1>Classifier physical FPGA campaign</h1>
+<p>Report 16 | <strong>Physical exact-state and cycle measurements</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>Does trained inference work on silicon, and when does retaining state save cycles?</p>
+<h2>Method</h2>
+<p>Five scenarios x 2 modes x 3 repetitions, reversing order on the middle repetition. On-chip images/weights/teacher data. Host waits 500 ms before querying, beyond longest expected~119 ms run. Checks command, sequence, CRC, counts, cycles, fingerprint, zero errors, stable query and ignored unknown command.</p>
+<h2>Results</h2>
+<p><strong>30/30 runs PASS;16230 frame inferences;zero internal mismatches</strong>. Each frame checks 32 raw sums,32 activations,10 scores andclass. All counters match checked simulation. Unique held-out accuracy 1722/1797=95.83%. <a href="classifier-runs.csv">All30 runs</a>. Bitstream SHA256: <code>bae6c423cb7edb3eed4ccdeeeea22c3da1ce4dafe63449a75039703011045f35</code>. Vivado startup HIGH.</p>
+<table><thead><tr><th>Sequence</th><th>Frames/run</th><th>Ordinary cycles</th><th>Incremental cycles</th><th>Ratio</th></tr></thead><tbody><tr><td>heldout-independent</td><td>1797</td><td>5178301</td><td>5810357</td><td>0.891219 x</td></tr><tr><td>identical-repeat</td><td>128</td><td>20654</td><td>20622</td><td>1.001552 x</td></tr><tr><td>single-pixel-changes</td><td>256</td><td>1028276</td><td>191984</td><td>5.356051 x</td></tr><tr><td>progressive-drawing</td><td>520</td><td>495444</td><td>245224</td><td>2.020373 x</td></tr><tr><td>extreme-transitions</td><td>4</td><td>11116</td><td>15264</td><td>0.728249 x</td></tr></tbody></table>
+<h2>Interpretation and limits</h2>
+<p>Repetitions are not independent accuracy samples. Cycles include fetch/detection, ordinary per-frame initialization, MACs, quantization, argmax; exclude scenario initialization, teacher checks, UART. Same MAC baseline already skips zero operands/caches identical frames. Not PC/ESP 32/GPU comparison. Fixed-ROM model, no live camera, external DDR 3 or PCIe; small datapath does not saturate compute.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../incremental-ml-v1/logs/physical-tests.log">physical-tests.log</a></li>
+<li><a href="../incremental-ml-v1/artifacts/physical-summary.json">physical-summary.json</a></li>
+<li><a href="../incremental-ml-v1/artifacts/VERIFIED.json">VERIFIED.json</a></li>
+<li><a href="../incremental-ml-v1/logs/program.log">program.log</a></li>
+<li><a href="../incremental-ml-v1/host/src/hardware.rs">hardware.rs</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section>
+<section class="report" id="report-17"><h1>Classifier case - Unrelated held-out digits</h1>
+<p>Report 17 | <strong>Physical FPGA, three repeats per mode</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>How does this specific temporal pattern affect retained-state inference?</p>
+<h2>Method</h2>
+<p>Successive official test images; dense-change control and accuracy case.</p>
+<h2>Results</h2>
+<table><thead><tr><th>Measurement</th><th>Ordinary</th><th>Incremental</th></tr></thead><tbody><tr><td>Frames</td><td>1797</td><td>1797</td></tr><tr><td>Cycles</td><td>5178301</td><td>5810357</td></tr><tr><td>Internal ms at nominal 50 MHz</td><td>103.56602</td><td>116.20714</td></tr><tr><td>Layer 1 MACs</td><td>1879552</td><td>2170432</td></tr><tr><td>Layer 2 MACs</td><td>439150</td><td>493050</td></tr></tbody></table>
+<p>Cycle ratio <strong>0.891219 x</strong>. All six physical runs agree; zero teacher errors and matching fingerprints.</p>
+<h2>Interpretation and limits</h2>
+<p>Incremental is 12.2% slower: changing a nonzero pixel to zero needs subtraction, while ordinary can skip zero pixels. Disproves universal benefit. Accuracy 1722/1797 both modes. Internal inference only, not total wall time. Subset of report 16, not additional runs.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../incremental-ml-v1/artifacts/physical-summary.json">physical-summary.json</a></li>
+<li><a href="../incremental-ml-v1/logs/physical-tests.log">physical-tests.log</a></li>
+<li><a href="../incremental-ml-v1/model/scenarios.json">scenarios.json</a></li>
+<li><a href="../incremental-ml-v1/tools/train_export.py">train_export.py</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section>
+<section class="report" id="report-18"><h1>Classifier case - Identical image repetition</h1>
+<p>Report 18 | <strong>Physical FPGA, three repeats per mode</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>How does this specific temporal pattern affect retained-state inference?</p>
+<h2>Method</h2>
+<p>Repeat first held-out image 128 times, retaining its real label.</p>
+<h2>Results</h2>
+<table><thead><tr><th>Measurement</th><th>Ordinary</th><th>Incremental</th></tr></thead><tbody><tr><td>Frames</td><td>128</td><td>128</td></tr><tr><td>Cycles</td><td>20654</td><td>20622</td></tr><tr><td>Internal ms at nominal 50 MHz</td><td>0.41308</td><td>0.41244</td></tr><tr><td>Layer 1 MACs</td><td>1120</td><td>1120</td></tr><tr><td>Layer 2 MACs</td><td>230</td><td>230</td></tr></tbody></table>
+<p>Cycle ratio <strong>1.001552 x</strong>. All six physical runs agree; zero teacher errors and matching fingerprints.</p>
+<h2>Interpretation and limits</h2>
+<p>Both modes cache unchanged frames:127 hits/mode.32 cycle difference is one initial ordinary reset, not meaningful sustained gain.128 correct repeats are one unique image. Internal inference only, not total wall time. Subset of report 16, not additional runs.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../incremental-ml-v1/artifacts/physical-summary.json">physical-summary.json</a></li>
+<li><a href="../incremental-ml-v1/logs/physical-tests.log">physical-tests.log</a></li>
+<li><a href="../incremental-ml-v1/model/scenarios.json">scenarios.json</a></li>
+<li><a href="../incremental-ml-v1/tools/train_export.py">train_export.py</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section>
+<section class="report" id="report-19"><h1>Classifier case - Single-pixel changes</h1>
+<p>Report 19 | <strong>Physical FPGA, three repeats per mode</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>How does this specific temporal pattern affect retained-state inference?</p>
+<h2>Method</h2>
+<p>Initial image plus 255 deterministic single-pixel modifications:256 unscored synthetic frames.</p>
+<h2>Results</h2>
+<table><thead><tr><th>Measurement</th><th>Ordinary</th><th>Incremental</th></tr></thead><tbody><tr><td>Frames</td><td>256</td><td>256</td></tr><tr><td>Cycles</td><td>1028276</td><td>191984</td></tr><tr><td>Internal ms at nominal 50 MHz</td><td>20.56552</td><td>3.83968</td></tr><tr><td>Layer 1 MACs</td><td>414560</td><td>9120</td></tr><tr><td>Layer 2 MACs</td><td>61050</td><td>52440</td></tr></tbody></table>
+<p>Cycle ratio <strong>5.356051 x</strong>. All six physical runs agree; zero teacher errors and matching fingerprints.</p>
+<h2>Interpretation and limits</h2>
+<p>Layer 1 MACs fall 414560-&gt;9120; layer 2 only 61050-&gt;52440 because one pixel can affect many neurons. Cycle benefit is smaller than layer 1 arithmetic reduction. Not natural-video evidence. Internal inference only, not total wall time. Subset of report 16, not additional runs.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../incremental-ml-v1/artifacts/physical-summary.json">physical-summary.json</a></li>
+<li><a href="../incremental-ml-v1/logs/physical-tests.log">physical-tests.log</a></li>
+<li><a href="../incremental-ml-v1/model/scenarios.json">scenarios.json</a></li>
+<li><a href="../incremental-ml-v1/tools/train_export.py">train_export.py</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section>
+<section class="report" id="report-20"><h1>Classifier case - Progressive drawing</h1>
+<p>Report 20 | <strong>Physical FPGA, three repeats per mode</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>How does this specific temporal pattern affect retained-state inference?</p>
+<h2>Method</h2>
+<p>Eight images, each zero frame then 64 pixel reveals:520 unscored frames.</p>
+<h2>Results</h2>
+<table><thead><tr><th>Measurement</th><th>Ordinary</th><th>Incremental</th></tr></thead><tbody><tr><td>Frames</td><td>520</td><td>520</td></tr><tr><td>Cycles</td><td>495444</td><td>245224</td></tr><tr><td>Internal ms at nominal 50 MHz</td><td>9.90888</td><td>4.90448</td></tr><tr><td>Layer 1 MACs</td><td>133600</td><td>15232</td></tr><tr><td>Layer 2 MACs</td><td>56760</td><td>54210</td></tr></tbody></table>
+<p>Cycle ratio <strong>2.020373 x</strong>. All six physical runs agree; zero teacher errors and matching fingerprints.</p>
+<h2>Interpretation and limits</h2>
+<p>Zero-to-zero reveals yield 258 cache hits in both modes. Deliberately incremental construction, not measured human drawing or video. No intermediate classification-accuracy claim. Internal inference only, not total wall time. Subset of report 16, not additional runs.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../incremental-ml-v1/artifacts/physical-summary.json">physical-summary.json</a></li>
+<li><a href="../incremental-ml-v1/logs/physical-tests.log">physical-tests.log</a></li>
+<li><a href="../incremental-ml-v1/model/scenarios.json">scenarios.json</a></li>
+<li><a href="../incremental-ml-v1/tools/train_export.py">train_export.py</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section>
+<section class="report" id="report-21"><h1>Classifier case - Extreme transitions</h1>
+<p>Report 21 | <strong>Physical FPGA, three repeats per mode</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>How does this specific temporal pattern affect retained-state inference?</p>
+<h2>Method</h2>
+<p>Four unscored frames: zero, all 16, zero, all 16.</p>
+<h2>Results</h2>
+<table><thead><tr><th>Measurement</th><th>Ordinary</th><th>Incremental</th></tr></thead><tbody><tr><td>Frames</td><td>4</td><td>4</td></tr><tr><td>Cycles</td><td>11116</td><td>15264</td></tr><tr><td>Internal ms at nominal 50 MHz</td><td>0.22232</td><td>0.30528</td></tr><tr><td>Layer 1 MACs</td><td>4096</td><td>6144</td></tr><tr><td>Layer 2 MACs</td><td>860</td><td>950</td></tr></tbody></table>
+<p>Cycle ratio <strong>0.728249 x</strong>. All six physical runs agree; zero teacher errors and matching fingerprints.</p>
+<h2>Interpretation and limits</h2>
+<p>Incremental is slower: ordinary skips zero pixel operands; returning to zero requires subtraction. Exercises bias-only initial frame and large signed deltas. Internal inference only, not total wall time. Subset of report 16, not additional runs.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../incremental-ml-v1/artifacts/physical-summary.json">physical-summary.json</a></li>
+<li><a href="../incremental-ml-v1/logs/physical-tests.log">physical-tests.log</a></li>
+<li><a href="../incremental-ml-v1/model/scenarios.json">scenarios.json</a></li>
+<li><a href="../incremental-ml-v1/tools/train_export.py">train_export.py</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section>
+<section class="report" id="report-22"><h1>Build timing and programming validation</h1>
+<p>Report 22 | <strong>Implementation checks and physical startup</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>Were only passing implementations loaded, and what failed along the way?</p>
+<h2>Method</h2>
+<p>Keep constraints, timing JSON, logs and hashes. Clock G22; UART B20/C22; LVCMOS33. Vendor lists a -2 grade; the -1 database is used conservatively at 50 MHz. Exact revision schematic and oscillator calibration unavailable.</p>
+<h2>Results</h2>
+<p>Vivado synthesis license blocked original VIO design; WSL/openXC7 enabled UART alternative. Stream-v 2 estimate 65.99 MHz. First onchip-v3 route <strong>43.69 MHz FAIL</strong>, never loaded. Remove comparison-driven wide register enable; preserve handshake; final <strong>52.82 MHz PASS</strong>. Classifier <strong>94.89 MHz estimate</strong>, hardware tested at<strong>50 MHz</strong>. Classifier: 4,411 cells, 2 DSP48E1, 193 RAMB18E1, 50 RAMB36E1; most memory holds test/teacher data. Bitread parses images; JTAG startup HIGH. Volatile programming only, flash unchanged.</p>
+<h2>Interpretation and limits</h2>
+<p>nextpnr may exit 0 despite timing failure; scripts require achieved&gt;= constraint in JSON before assembly. Estimates are not measured maximum silicon frequency. No timing-fail overrides. Classifier port initializers required synthesis-compatible initial block. Tool pins: Yosys <code>66306a8ca</code>, nextpnr <code>0eae9fb</code>, prjxray-db a8fd3f462b6af16775babe5f938d257fc7e2a097, metadata <code>0acd2cf0361009c24efee6af9851a92ae9afc0e7</code>. Not compute-capacity saturation or electrical-corner qualification.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/logs/synthesis-license-failure.log">synthesis-license-failure.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/artifacts/routing.json">routing.json</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/logs/first-route-failed.json">first-route-failed.json</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/artifacts/routing.json">routing.json</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/onchip-v3/README.md">README.md</a></li>
+<li><a href="../incremental-ml-v1/artifacts/routing.json">routing.json</a></li>
+<li><a href="../incremental-ml-v1/logs/synthesis.log">synthesis.log</a></li>
+<li><a href="../incremental-ml-v1/logs/build.log">build.log</a></li>
+<li><a href="../incremental-ml-v1/logs/bitread.log">bitread.log</a></li>
+<li><a href="../incremental-ml-v1/logs/program.log">program.log</a></li>
+<li><a href="../incremental-ml-v1/build.sh">build.sh</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section>
+<section class="report" id="report-23"><h1>Backup and artifact integrity checks</h1>
+<p>Report 23 | <strong>File-hash verification</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>Are earlier experiments preserved and saved build inputs tied to the tested artifact?</p>
+<h2>Method</h2>
+<p>Timestamped pre-classifier project copy, file lengths and SHA256 compared against sources. Reverify backup at completion; compare saved RTL/model/pin hashes against synthesis manifest. Preserve raw logs, executable, bitstream and decoded results.</p>
+<h2>Results</h2>
+<p><strong>154 files /40358263 bytes</strong> backed up; all hashes match. All 154 backup hashes reverified after classifier work. <strong>15 classifier build-input hashes</strong> match tested synthesis sources. VERIFIED.json records 30 physical passes,5 Rust tests, formatting/Clippy. Classifier inventory covers 58 files at that checkpoint (excludes its own hash).</p>
+<h2>Interpretation and limits</h2>
+<p>Project snapshot, not full OS/WSL image, independent off-site copy or configuration readback attestation. Hashes identify files; they do not prove algorithm correctness. Preparing Papers does not modify or rerun experiments. </p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../incremental-ml-v1/artifacts/VERIFIED.json">VERIFIED.json</a></li>
+<li><a href="../incremental-ml-v1/SHA256-inventory.json">SHA256-inventory.json</a></li>
+<li><a href="../incremental-ml-v1/artifacts/SHA256SUMS">SHA256SUMS</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/SHA256-inventory.json">SHA256-inventory.json</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/BACKUP-VERIFIED.json">BACKUP-VERIFIED.json</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></section></body></html>

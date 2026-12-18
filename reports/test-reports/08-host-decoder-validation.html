@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Host decoder validation</title><style>body{font:15px/1.55 Segoe UI,Arial,sans-serif;max-width:1100px;margin:40px auto;padding:0 24px;color:#17212b}h1{font-size:29px;line-height:1.2}h2{margin-top:1.4em;font-size:20px}table{border-collapse:collapse;width:100%;font-size:13px;margin:18px 0}th,td{padding:8px;border:1px solid #cad3dd;text-align:left;vertical-align:top}th{background:#eaf0f7}a{color:#16558f;overflow-wrap:anywhere}code{overflow-wrap:anywhere;font-size:12px}section{margin-bottom:65px}@media print{@page{size:A4;margin:17mm}body{font-size:10pt;margin:0;padding:0;max-width:none}section.report{break-before:page}h1,h2{break-after:avoid}tr{break-inside:avoid}table{font-size:8pt}a{color:inherit;text-decoration:none}code{font-size:8pt}}</style><body><h1>Host decoder validation</h1>
+<p>Report 08 | <strong>Rust unit, fuzz and integration checks</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>Can the host reject malformed reports and provide an independent oracle?</p>
+<h2>Method</h2>
+<p>Dependency-free model/decoder, small Windows COM adapter. Windows Rust 1.78 GNU/self-contained rust-lld; formatting and strict all-target Clippy. Test prefixes, bit corruption, arbitrary arrays, structured replies and retained-state semantics.</p>
+<h2>Results</h2>
+<p><strong>11 tests PASS</strong>: CRC known answer 123456789 -&gt;29 B 1; <strong>1130 incomplete prefixes</strong>, <strong>9040 single-bit response corruptions</strong>, <strong>10000 arbitrary decoder inputs</strong>, <strong>10000 structured valid replies</strong>, plus semantic/invalid-field tests. Found status=success/accepted=0 decoder gap; reject it and add regression test. Physical 406-request replay passes after hardening.</p>
+<h2>Interpretation and limits</h2>
+<p>Transaction-level validation already rejected accepted=0, so prior integration results remain valid. No FPGA change. Fuzzing is finite; only Windows host runtime was validated. Later 14-test and 5-test suites are separate, not additions to these eleven.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/logs/host-unit-tests.log">host-unit-tests.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/logs/strict-clippy.log">strict-clippy.log</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/results/final-validation-status.json">final-validation-status.json</a></li>
+<li><a href="../backups/mcpu-before-ml-2026-10-26-191846Z/mcpu/stream-v2/audit/results/post-hardening-hardware.json">post-hardening-hardware.json</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></body></html>

@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Classifier case - Single-pixel changes</title><style>body{font:15px/1.55 Segoe UI,Arial,sans-serif;max-width:1100px;margin:40px auto;padding:0 24px;color:#17212b}h1{font-size:29px;line-height:1.2}h2{margin-top:1.4em;font-size:20px}table{border-collapse:collapse;width:100%;font-size:13px;margin:18px 0}th,td{padding:8px;border:1px solid #cad3dd;text-align:left;vertical-align:top}th{background:#eaf0f7}a{color:#16558f;overflow-wrap:anywhere}code{overflow-wrap:anywhere;font-size:12px}section{margin-bottom:65px}@media print{@page{size:A4;margin:17mm}body{font-size:10pt;margin:0;padding:0;max-width:none}section.report{break-before:page}h1,h2{break-after:avoid}tr{break-inside:avoid}table{font-size:8pt}a{color:inherit;text-decoration:none}code{font-size:8pt}}</style><body><h1>Classifier case - Single-pixel changes</h1>
+<p>Report 19 | <strong>Physical FPGA, three repeats per mode</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>How does this specific temporal pattern affect retained-state inference?</p>
+<h2>Method</h2>
+<p>Initial image plus 255 deterministic single-pixel modifications:256 unscored synthetic frames.</p>
+<h2>Results</h2>
+<table><thead><tr><th>Measurement</th><th>Ordinary</th><th>Incremental</th></tr></thead><tbody><tr><td>Frames</td><td>256</td><td>256</td></tr><tr><td>Cycles</td><td>1028276</td><td>191984</td></tr><tr><td>Internal ms at nominal 50 MHz</td><td>20.56552</td><td>3.83968</td></tr><tr><td>Layer 1 MACs</td><td>414560</td><td>9120</td></tr><tr><td>Layer 2 MACs</td><td>61050</td><td>52440</td></tr></tbody></table>
+<p>Cycle ratio <strong>5.356051 x</strong>. All six physical runs agree; zero teacher errors and matching fingerprints.</p>
+<h2>Interpretation and limits</h2>
+<p>Layer 1 MACs fall 414560-&gt;9120; layer 2 only 61050-&gt;52440 because one pixel can affect many neurons. Cycle benefit is smaller than layer 1 arithmetic reduction. Not natural-video evidence. Internal inference only, not total wall time. Subset of report 16, not additional runs.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../incremental-ml-v1/artifacts/physical-summary.json">physical-summary.json</a></li>
+<li><a href="../incremental-ml-v1/logs/physical-tests.log">physical-tests.log</a></li>
+<li><a href="../incremental-ml-v1/model/scenarios.json">scenarios.json</a></li>
+<li><a href="../incremental-ml-v1/tools/train_export.py">train_export.py</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></body></html>

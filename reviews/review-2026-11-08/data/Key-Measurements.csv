@@ -1,0 +1,20 @@
+experiment,case,baseline,candidate,unit,baseline_div_candidate,scope
+onchip-v3,dense,85983234,85983234,FPGA cycles,1.0,Shared pipeline; excludes setup/check/UART; not CPU comparison
+onchip-v3,half,52429826,44041474,FPGA cycles,1.1904648332160725,Shared pipeline; excludes setup/check/UART; not CPU comparison
+onchip-v3,1/16,23070594,6293890,FPGA cycles,3.6655540532166913,Shared pipeline; excludes setup/check/UART; not CPU comparison
+onchip-v3,1/1024,18941946,1051088,FPGA cycles,18.021275097803418,Shared pipeline; excludes setup/check/UART; not CPU comparison
+onchip-v3,unchanged,18876418,1051088,FPGA cycles,17.95893207799918,Shared pipeline; excludes setup/check/UART; not CPU comparison
+onchip-v3,long_sparse,303040506,16779728,FPGA cycles,18.05991765778325,Shared pipeline; excludes setup/check/UART; not CPU comparison
+incremental-ml-v1,heldout,5178301,5810357,FPGA cycles,0.8912190765558812,Ordinary/incremental same datapath; excludes teacher/setup/UART
+incremental-ml-v1,identical,20654,20622,FPGA cycles,1.0015517408592765,Ordinary/incremental same datapath; excludes teacher/setup/UART
+incremental-ml-v1,single_pixel,1028276,191984,FPGA cycles,5.356050504208684,Ordinary/incremental same datapath; excludes teacher/setup/UART
+incremental-ml-v1,drawing,495444,245224,FPGA cycles,2.0203732098000198,Ordinary/incremental same datapath; excludes teacher/setup/UART
+incremental-ml-v1,extreme,11116,15264,FPGA cycles,0.7282494758909853,Ordinary/incremental same datapath; excludes teacher/setup/UART
+v6,feedback,393210,262140,FPGA kernel cycles,1.5,Internal revision/control comparison; setup/UART excluded
+v6,sparse2048,12288,10253,FPGA kernel cycles,1.198478494099288,Internal revision/control comparison; setup/UART excluded
+v7,dense64,384,258,FPGA kernel cycles,1.4883720930232558,Internal revision/control comparison; setup/UART excluded
+v7,sparse2048,10253,6159,FPGA kernel cycles,1.664718298425069,Internal revision/control comparison; setup/UART excluded
+C11 vs v7,dense64_sink,258,68,FPGA kernel cycles,3.7941176470588234,Internal revision/control comparison; setup/UART excluded
+C11 vs v7,dense64_lossless,258,80,FPGA kernel cycles,3.225,Internal revision/control comparison; setup/UART excluded
+C11 same-image,interleave16,65,20,FPGA kernel cycles,3.25,Internal revision/control comparison; setup/UART excluded
+C11 same-image,interleave65535,262141,65539,FPGA kernel cycles,3.999771128640962,Internal revision/control comparison; setup/UART excluded

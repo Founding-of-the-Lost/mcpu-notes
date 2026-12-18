@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Exact incremental classifier reference</title><style>body{font:15px/1.55 Segoe UI,Arial,sans-serif;max-width:1100px;margin:40px auto;padding:0 24px;color:#17212b}h1{font-size:29px;line-height:1.2}h2{margin-top:1.4em;font-size:20px}table{border-collapse:collapse;width:100%;font-size:13px;margin:18px 0}th,td{padding:8px;border:1px solid #cad3dd;text-align:left;vertical-align:top}th{background:#eaf0f7}a{color:#16558f;overflow-wrap:anywhere}code{overflow-wrap:anywhere;font-size:12px}section{margin-bottom:65px}@media print{@page{size:A4;margin:17mm}body{font-size:10pt;margin:0;padding:0;max-width:none}section.report{break-before:page}h1,h2{break-after:avoid}tr{break-inside:avoid}table{font-size:8pt}a{color:inherit;text-decoration:none}code{font-size:8pt}}</style><body><h1>Exact incremental classifier reference</h1>
+<p>Report 13 | <strong>Independent Rust verification and tests</strong> | Experiments recorded: 2026-10-26</p>
+<h2>Question</h2>
+<p>Do delta updates preserve full-inference arithmetic through nonlinear quantization?</p>
+<h2>Method</h2>
+<p>Retain unrounded layer 1 sums and previous pixels. Apply all pixel deltas, quantize hidden values, then propagate hidden-activation deltas. Rust scalar loops independently check NumPy-exported goldens. Ordinary reference skips zero operands and caches identical frames.</p>
+<h2>Results</h2>
+<p>All <strong>2705 frames</strong> match both modes and goldens for every accumulator, activation, score and class. <strong>Five Rust tests PASS</strong>: clipping/negative deltas/cache transitions; zero initial frame with bias; class ties;4096 dense transitions; CRC known vector. Formatting and strict Clippy PASS.</p>
+<h2>Interpretation and limits</h2>
+<p>Exactness requires unrounded sums and correct barrier/rounding order. Fixed model/bounded inputs, not arbitrary dependency invalidation.4096 host stress transitions are not extra physical frames. Only Windows host runtime validated.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../incremental-ml-v1/logs/rust-reference.log">rust-reference.log</a></li>
+<li><a href="../incremental-ml-v1/logs/rust-tests.log">rust-tests.log</a></li>
+<li><a href="../incremental-ml-v1/logs/clippy.log">clippy.log</a></li>
+<li><a href="../incremental-ml-v1/host/src/main.rs">main.rs</a></li>
+<li><a href="../incremental-ml-v1/model/config.vh">config.vh</a></li>
+</ul>
+<p>Prepared from existing saved records; this reporting task did not rerun the experiment. Historical README statements about the currently loaded image are superseded by the latest recorded incremental-ml-v1 image.</p></body></html>

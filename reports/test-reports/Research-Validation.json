@@ -1,0 +1,18 @@
+{
+    "Research-Paper-01-Stateful-Prefiltering":  {
+                                                    "pages":  6,
+                                                    "required_sections_and_numbers_present":  true
+                                                },
+    "Research-Paper-02-Exact-Delta-Inference":  {
+                                                    "pages":  7,
+                                                    "required_sections_and_numbers_present":  true
+                                                },
+    "all_local_links_resolve":  true,
+    "cited_local_artifacts_hashed":  27,
+    "rendering_tools":  {
+                            "python":  "3.14.4",
+                            "matplotlib":  "3.11.2",
+                            "pypdf":  "6.21.2"
+                        },
+    "experiments_rerun":  false
+}
