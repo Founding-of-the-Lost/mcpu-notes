@@ -100,4 +100,4 @@ hardware. Everything is being shared as these repositories.
   written by it and say so.
 - No vendor files, AMD/Vivado-generated files, bitstreams or third-party papers are included. Private paths were
   replaced with placeholders such as `<NAS>`.
-- License: not yet chosen.
+- License: Text, figures and reports: CC BY 4.0, see `LICENSE` (reuse freely, with credit to Founding-of-the-Lost). Code and scripts: MIT, see `LICENSE-CODE`. Third-party parts keep their own licenses: files adapted from LiteX/LitePCIe/LiteDRAM keep their BSD-2-Clause notices, and anything derived from the UCI handwritten-digits dataset stays under CC BY 4.0 with its attribution. No AMD/Xilinx files are included. The code repositories are MIT.
