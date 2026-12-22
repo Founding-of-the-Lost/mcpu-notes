@@ -70,7 +70,7 @@ Everything is being shared as these repositories.
 
 ## Where to start
 
-- **"I have this board and want to use it."** Read [`board/peripherals.md`](board/peripherals.md) (everything on the board and its status), then [`board/field-notes.md`](board/field-notes.md), then
+- **"I have this board and want to use it."** Start with [`board/getting-started.md`](board/getting-started.md), then [`board/peripherals.md`](board/peripherals.md) (everything on the board and its status), then [`board/field-notes.md`](board/field-notes.md), then
   `k7-pcie-endpoint` and `k7-pcie-driver`.
 - **"I want the open-toolchain PCIe recipe."** Read the "PCIe with the open flow" section of the field notes, then
   `k7-pcie-endpoint`. `mcpu-pcie-bringup-log` has the full story of how each fix was found.
