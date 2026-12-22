@@ -70,7 +70,7 @@ hardware. Everything is being shared as these repositories.
 
 ## Where to start
 
-- **"I have this board and want to use it."** Read [`board/field-notes.md`](board/field-notes.md), then
+- **"I have this board and want to use it."** Read [`board/peripherals.md`](board/peripherals.md) (everything on the board and its status), then [`board/field-notes.md`](board/field-notes.md), then
   `k7-pcie-endpoint` and `k7-pcie-driver`.
 - **"I want the open-toolchain PCIe recipe."** Read the "PCIe with the open flow" section of the field notes, then
   `k7-pcie-endpoint`. `mcpu-pcie-bringup-log` has the full story of how each fix was found.
@@ -86,7 +86,7 @@ hardware. Everything is being shared as these repositories.
 | [`idea/`](idea/) | The concept, the prior art, and the project's guiding document (north star) |
 | [`retrospective/`](retrospective/) | What was built, what the evidence says, lessons (2026-12-09) |
 | [`reflections/`](reflections/) | "Walks": big-picture pauses before major steps |
-| [`board/`](board/) | Field notes for the Kintex-7 Base C: pins, PCIe lanes, DDR3, flash, gotchas |
+| [`board/`](board/) | Kintex-7 Base C: full parts list with status and roadmap, plus field notes (pins, PCIe lanes, DDR3, flash, gotchas) |
 | [`reports/`](reports/) | October test reports, two research drafts, the Oct-Nov engineering log |
 | [`reviews/`](reviews/) | The November 2026 project review and its evidence notes |
 | [`plans/`](plans/) | The 1 GB experiment plan and desk model, the GUI plan |
