@@ -15,7 +15,7 @@ Status key:
 | 1 | FPGA | XC7K325T-2FFG676 | - | Working |
 | 2 | DDR3, 1 GB | 2x MT41K256M16 | yes | **Working** (k7-ddr3) |
 | 3 | PCIe x1 edge | GTX bank, 100 MHz refclk from the slot | XDMA | **Working**, Gen1 x1 (k7-pcie-endpoint) |
-| 4 | PCIe x4 | same edge, 4 lanes | XDMA | **Working**: links at Gen1 x4 (2026-12-22); DMA speed not yet measured |
+| 4 | PCIe x4 | same edge, 4 lanes | XDMA | **Working**: Gen1 x4, all tests pass incl. DMA (2026-12-22) |
 | 5 | USB-C "UART" | CH340E, FPGA C22 (TX) / B20 (RX) | uart_eco | **Working** (UARTBone in k7-ddr3) |
 | 6 | USB JTAG | FT232H (shows as a Digilent cable), 93LC56 config EEPROM | - | **Working** with Vivado; openFPGALoader not tried |
 | 7 | SPI config flash | MX25L256, x4 fast boot | mcs guide | **Working** (fast-boot header) |
