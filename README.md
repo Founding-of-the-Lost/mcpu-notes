@@ -52,15 +52,15 @@ The full honest account is the [retrospective](retrospective/retrospective-2026-
 
 ## Status
 
-Paused as a research idea on 2026-12-10. Continued as a platform: the PCIe Gen1 x4 build is ready but untested in
-hardware. Everything is being shared as these repositories.
+Paused as a research idea on 2026-12-10. Continued as a platform: the PCIe Gen1 x4 build links at x4 in hardware (2026-12-22;
+DMA speed not yet measured). Everything is being shared as these repositories.
 
 ## Repositories
 
 | Repository | What it is | State |
 |---|---|---|
 | [`mcpu-notes`](https://github.com/Founding-of-the-Lost/mcpu-notes) | This hub: idea, story, reports, reviews, lessons | — |
-| [`k7-pcie-endpoint`](https://github.com/Founding-of-the-Lost/k7-pcie-endpoint) | Open-toolchain PCIe Gen1 endpoint with DMA for the Kintex-7 Base C | x1 verified in hardware; x4 built, untested |
+| [`k7-pcie-endpoint`](https://github.com/Founding-of-the-Lost/k7-pcie-endpoint) | Open-toolchain PCIe Gen1 endpoint with DMA for the Kintex-7 Base C | x1 verified in hardware; x4 links in hardware, DMA speed not yet measured |
 | [`k7-pcie-driver`](https://github.com/Founding-of-the-Lost/k7-pcie-driver) | Minimal Windows driver (test-signed): BAR0 access plus one fenced DMA buffer | Tested with the 1 GB image; x1 SCN1 path unchanged from the tested version |
 | [`mcpu-change-filter`](https://github.com/Founding-of-the-Lost/mcpu-change-filter) | The 1 GB DDR3 change-filter experiment: RTL, host tools, results | Passed its own criteria |
 | [`k7-ddr3`](https://github.com/Founding-of-the-Lost/k7-ddr3) | DDR3 bring-up on the open flow (LiteDRAM): memtest design, calibration tool, results | 1 GiB passes BIST in hardware |
