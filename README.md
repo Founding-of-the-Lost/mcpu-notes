@@ -23,8 +23,8 @@ All on an OpenSourceSDRLab Kintex-7 "Base C" board (XC7K325T), mostly with the o
    rewired at runtime without rebuilding the FPGA.
 2. **A PCIe endpoint built with open tools (October to December).** It took weeks of hard-block forensics to get the
    link to train and the card to enumerate. Result: a working **Gen1 x1** endpoint with bus-mastering DMA into one
-   fenced host buffer, and a small test-signed Windows driver. A **Gen1 x4** build passes timing offline but has not
-   been tested in hardware yet.
+   fenced host buffer, and a small test-signed Windows driver. **Gen1 x4** followed in December and works in
+   hardware too; a second DMA engine brought a full 256 KB DMA to about 268 MB/s.
 3. **1 GB DDR3 change filter (December).** The board's 1 GiB DDR3 running on the open flow, plus a filter that
    tracks every 64-byte line written by an on-card producer and DMAs only those lines to the PC. At 1% changed it
    used **59x less wall time** than copying 1 GB over the link and diffing it on the CPU, with 1000 of 1000 frames
@@ -60,8 +60,8 @@ Everything is being shared as these repositories.
 | Repository | What it is | State |
 |---|---|---|
 | [`mcpu-notes`](https://github.com/Founding-of-the-Lost/mcpu-notes) | This hub: idea, story, reports, reviews, lessons | — |
-| [`k7-pcie-endpoint`](https://github.com/Founding-of-the-Lost/k7-pcie-endpoint) | Open-toolchain PCIe Gen1 endpoint with DMA for the Kintex-7 Base C | x1 verified in hardware; x4 verified in hardware (MMIO 1.2x faster; DMA engine-limited) |
-| [`k7-pcie-driver`](https://github.com/Founding-of-the-Lost/k7-pcie-driver) | Minimal Windows driver (test-signed): BAR0 access plus one fenced DMA buffer | Tested with the 1 GB image; x1 SCN1 path unchanged from the tested version |
+| [`k7-pcie-endpoint`](https://github.com/Founding-of-the-Lost/k7-pcie-endpoint) | Open-toolchain PCIe Gen1 endpoint with DMA for the Kintex-7 Base C | x1 and x4 verified in hardware; DMA engine v2 at x4: ~268 MB/s full-buffer DMA (2026-12-24) |
+| [`k7-pcie-driver`](https://github.com/Founding-of-the-Lost/k7-pcie-driver) | Minimal Windows driver (test-signed): BAR0 access plus one fenced DMA buffer | 1.3.9.0 tested in hardware with the x4 image (2026-12-24); 1.3.8.0 with the 1 GB image |
 | [`mcpu-change-filter`](https://github.com/Founding-of-the-Lost/mcpu-change-filter) | The 1 GB DDR3 change-filter experiment: RTL, host tools, results | Passed its own criteria |
 | [`k7-ddr3`](https://github.com/Founding-of-the-Lost/k7-ddr3) | DDR3 bring-up on the open flow (LiteDRAM): memtest design, calibration tool, results | 1 GiB passes BIST in hardware |
 | [`mcpu-lab`](https://github.com/Founding-of-the-Lost/mcpu-lab) | Windows GUI: validation suite and demos | Works with the 1 GB image |
